@@ -1,38 +1,278 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg:        #0d0d14;
+  --surface:   #13131f;
+  --surface2:  #1a1a2e;
+  --border:    #252540;
+  --border2:   #32324f;
+  --text:      #e2e2f0;
+  --muted:     #6b6b8a;
+  --accent:    #7c6ef5;
+  --accent2:   #a78bfa;
+  --green:     #56d9a0;
+  --red:       #f07070;
+  --yellow:    #f0c060;
+  --blue:      #60b4f0;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
   min-height: 100vh;
+}
+
+/* ─── HEADER ─────────────────────────────────────────── */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1.4rem 2rem;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 1rem;
 }
 
-.App-link {
-  color: #61dafb;
+.header-icon {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--accent), #5b4ed4);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.header-text h1 {
+  font-size: 1.25rem; font-weight: 700;
+  color: var(--text); letter-spacing: -0.02em;
 }
+
+.header-text p {
+  font-size: 0.75rem; color: var(--muted);
+  font-family: 'JetBrains Mono', monospace; margin-top: 2px;
+}
+
+.header-badge {
+  margin-left: auto;
+  background: rgba(124,110,245,0.12);
+  border: 1px solid rgba(124,110,245,0.3);
+  color: var(--accent2);
+  font-size: 0.7rem;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 4px 10px; border-radius: 20px;
+}
+
+/* ─── LAYOUT ─────────────────────────────────────────── */
+.container { max-width: 1140px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+/* ─── MODE TOGGLE ────────────────────────────────────── */
+.mode-toggle {
+  display: flex; gap: 0; margin-bottom: 1.5rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 4px; width: fit-content;
+}
+
+.mode-toggle button {
+  padding: 0.48rem 1.4rem; border: none; background: transparent;
+  color: var(--muted); border-radius: 7px; cursor: pointer;
+  font-size: 0.87rem; font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500; transition: all 0.18s;
+}
+
+.mode-toggle button.active { background: var(--accent); color: #fff; }
+
+/* ─── INPUT CARD ─────────────────────────────────────── */
+.input-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem;
+}
+
+.input-card input[type="text"] {
+  width: 100%; padding: 0.75rem 1rem;
+  background: var(--bg); border: 1px solid var(--border2);
+  border-radius: 8px; color: var(--text); font-size: 0.93rem;
+  font-family: 'Space Grotesk', sans-serif;
+  margin-bottom: 1rem; outline: none; transition: border-color 0.2s;
+}
+
+.input-card input[type="text"]:focus { border-color: var(--accent); }
+
+.file-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+
+.file-label {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  background: var(--surface2); border: 1px dashed var(--border2);
+  border-radius: 8px; color: var(--muted); font-size: 0.84rem;
+  cursor: pointer; transition: all 0.2s;
+}
+
+.file-label:hover { border-color: var(--accent); color: var(--text); }
+.file-label input { display: none; }
+.file-name {
+  color: var(--accent2); font-size: 0.8rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.analyze-btn {
+  background: var(--accent); color: white; border: none;
+  padding: 0.68rem 1.8rem; border-radius: 8px; cursor: pointer;
+  font-size: 0.9rem; font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600; letter-spacing: 0.01em; transition: all 0.2s;
+}
+
+.analyze-btn:hover { background: #6a5de0; transform: translateY(-1px); }
+.analyze-btn:disabled { background: var(--border2); color: var(--muted); cursor: not-allowed; transform: none; }
+
+.error { color: var(--red); margin-top: 0.75rem; font-size: 0.86rem; }
+
+/* ─── LOADING ─────────────────────────────────────────── */
+.loading { text-align: center; padding: 3rem; }
+.spinner {
+  width: 34px; height: 34px;
+  border: 2px solid var(--border2); border-top-color: var(--accent);
+  border-radius: 50%; animation: spin 0.75s linear infinite; margin: 0 auto 1rem;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading p { color: var(--muted); font-size: 0.83rem; font-family: 'JetBrains Mono', monospace; }
+
+/* ─── RESULTS ─────────────────────────────────────────── */
+.results { display: flex; flex-direction: column; gap: 1.25rem; }
+
+.meta {
+  font-size: 0.8rem; color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  padding: 0.55rem 1rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; display: inline-block;
+}
+.meta b { color: var(--accent2); font-weight: 500; }
+
+/* ─── CARD SHARED ────────────────────────────────────── */
+.card-header {
+  display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;
+}
+.card-header h2 {
+  font-size: 0.78rem; font-weight: 600; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.card-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+/* ─── COMMENTARY CARD ────────────────────────────────── */
+.commentary-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent); border-radius: 12px; padding: 1.5rem;
+}
+.commentary-card p { line-height: 1.78; color: #a8a8c0; font-size: 0.9rem; }
+
+/* ─── ANOMALY CARD ───────────────────────────────────── */
+.anomaly-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 3px solid var(--red); border-radius: 12px; padding: 1.5rem;
+}
+.anomaly-card .card-dot { background: var(--red); }
+.anomaly-item {
+  padding: 0.55rem 0; border-bottom: 1px solid var(--border);
+  font-size: 0.86rem; color: #a8a8c0; line-height: 1.6;
+}
+.anomaly-item:last-child { border-bottom: none; padding-bottom: 0; }
+.anomaly-item b { color: var(--red); }
+
+/* ─── CHARTS GRID ────────────────────────────────────── */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ─── CHART CARD — overflow fix is here ─────────────── */
+.chart-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.25rem;
+  overflow: hidden;   /* ← prevents charts bursting out */
+  min-width: 0;       /* ← lets flexbox/grid shrink it   */
+}
+
+.chart-card h3 {
+  font-size: 0.78rem; font-weight: 600; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.6rem;
+}
+
+.kpi-stats { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-bottom: 0.75rem; }
+
+.kpi-stat { font-size: 0.76rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+.kpi-stat b { color: var(--green); font-weight: 500; }
+
+/* Force Plotly to respect card width */
+.chart-card .js-plotly-plot,
+.chart-card .plot-container,
+.chart-card > div { width: 100% !important; max-width: 100% !important; }
+
+/* ─── CHAT CARD ──────────────────────────────────────── */
+.chat-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 3px solid var(--blue); border-radius: 12px; padding: 1.5rem;
+}
+.chat-card .card-dot { background: var(--blue); }
+
+.chat-subtitle {
+  color: var(--muted); font-size: 0.78rem; margin-bottom: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.chat-messages {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 8px; padding: 1rem;
+  min-height: 130px; max-height: 320px;
+  overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+  margin-bottom: 0.9rem;
+  scrollbar-width: thin; scrollbar-color: var(--border2) transparent;
+}
+
+.chat-placeholder {
+  color: var(--muted); font-size: 0.82rem; text-align: center;
+  margin: auto; font-family: 'JetBrains Mono', monospace; line-height: 1.9;
+}
+
+.chat-bubble {
+  max-width: 85%; padding: 8px 13px;
+  border-radius: 10px; font-size: 0.87rem; line-height: 1.55;
+}
+.chat-bubble.user {
+  background: rgba(124,110,245,0.14); border: 1px solid rgba(124,110,245,0.25);
+  color: var(--text); align-self: flex-end; border-bottom-right-radius: 2px;
+}
+.chat-bubble.ai {
+  background: var(--surface2); border: 1px solid var(--border);
+  color: #a8a8c0; align-self: flex-start; border-bottom-left-radius: 2px;
+}
+
+.chat-label {
+  display: block; font-size: 0.68rem; color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+
+.chat-typing { color: var(--muted); font-style: italic; font-size: 0.84rem; }
+.dots { display: inline-block; animation: blink 1.2s infinite; }
+@keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.15; } }
+
+.chat-input-row { display: flex; gap: 8px; align-items: flex-end; }
+
+.chat-input {
+  flex: 1; background: var(--bg); border: 1px solid var(--border2);
+  border-radius: 8px; color: var(--text); padding: 9px 13px;
+  font-size: 0.87rem; font-family: 'Space Grotesk', sans-serif;
+  resize: none; outline: none; line-height: 1.4; transition: border-color 0.2s;
+}
+.chat-input:focus { border-color: var(--blue); }
+.chat-input::placeholder { color: var(--muted); }
+
+.chat-send-btn {
+  background: var(--blue); color: var(--bg); border: none;
+  border-radius: 8px; padding: 9px 16px; font-size: 1rem;
+  cursor: pointer; height: 40px; font-weight: 700; transition: all 0.18s;
+}
+.chat-send-btn:hover:not(:disabled) { background: #89c8f8; transform: scale(1.04); }
+.chat-send-btn:disabled { background: var(--border2); color: var(--muted); cursor: not-allowed; }
